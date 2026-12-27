@@ -35,10 +35,16 @@ def load_contract(root: Path) -> dict[str, Any]:
 
 
 def tracked_files(root: Path) -> list[str]:
-    """Return the repository's tracked file paths."""
-    cmd = ["git", "ls-files"]
-    out = subprocess.run(cmd, cwd=root, check=True, capture_output=True, text=True)
-    return [line for line in out.stdout.splitlines() if line]
+    """Return the repository's tracked file paths.
+
+    ``-z`` stops git quoting non-ASCII names: with the default
+    ``core.quotePath`` a Hebrew filename comes back as an escaped octal
+    string, which no longer matches the tree and reads as a layout
+    violation. NUL-separated output keeps every path as its real bytes.
+    """
+    cmd = ["git", "ls-files", "-z"]
+    out = subprocess.run(cmd, cwd=root, check=True, capture_output=True)
+    return [path for path in out.stdout.decode("utf-8").split("\0") if path]
 
 
 def check(root: Path) -> list[str]:
