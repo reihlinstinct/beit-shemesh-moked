@@ -3,12 +3,14 @@
   "comment": "Repo layout contract, enforced by tools/check_repo_layout.py. JSON syntax: valid YAML too, parses with the Python standard library. required: paths that must exist (trailing slash = directory). root: files at the repository root must match allow and never match deny. directories: every tracked top-level directory must be listed; files under it (any depth) must match one allow pattern (matched against the basename).",
   "required": [
     "README.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "LICENSE"
   ],
   "root": {
     "allow": [
       "*.md",
-      "*.yml"
+      "*.yml",
+      "LICENSE"
     ],
     "deny": [
       "*.py"
